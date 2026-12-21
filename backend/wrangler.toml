@@ -3,11 +3,11 @@ main = "src/worker.js"
 compatibility_date = "2026-12-21"
 
 [vars]
-# Set ALLOWED_ORIGIN to your exact app/dashboard origin before production use.
+# Set ALLOWED_ORIGIN to the exact app/dashboard origin before production use.
 ALLOWED_ORIGIN = ""
 
 [[d1_databases]]
 binding = "DB"
-database_name = "juan-ai-trader-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "trader"
+database_id = "64fce1f5-da30-4657-8f3f-3fa6ef996e96"
 migrations_dir = "migrations"

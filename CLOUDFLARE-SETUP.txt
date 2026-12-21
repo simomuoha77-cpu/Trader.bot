@@ -1,0 +1,13 @@
+Cloudflare configuration for this build:
+- D1 database: trader
+- D1 binding: DB
+- Database ID: 64fce1f5-da30-4657-8f3f-3fa6ef996e96
+- Worker secret name: API_TOKEN
+
+The actual API token is NOT stored in this project. Set it securely with:
+  cd backend
+  npx wrangler secret put API_TOKEN
+
+Then deploy with:
+  npx wrangler d1 migrations apply trader --remote
+  npx wrangler deploy
