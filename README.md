@@ -27,15 +27,10 @@ $env:PYTHONPATH="."
 pytest -q
 ```
 
-## Quick start: API
-```bash
-cd backend
-npm install
-npm start
-```
-Then visit `http://localhost:8080/health`.
+## Backend: Cloudflare Workers
+The backend now includes a Cloudflare Workers API with D1 persistence. Follow `backend/CLOUDFLARE-DEPLOY.md` to create the D1 database, set the `API_TOKEN` secret, and deploy. POST control routes require the bearer token.
 
-The API is a local development starter and currently has no authentication. Do not expose it publicly.
+The Cloudflare API is a control/status foundation only. It does not yet connect to MT5, collect live market data, or execute trades.
 
 ## Android
 Open `android-app` in Android Studio and build the debug APK. The app currently shows a local preview dashboard; it is not yet connected to MT5 or the API.

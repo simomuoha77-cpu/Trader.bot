@@ -1,0 +1,13 @@
+name = "juan-ai-trader-api"
+main = "src/worker.js"
+compatibility_date = "2026-12-21"
+
+[vars]
+# Set ALLOWED_ORIGIN to your exact app/dashboard origin before production use.
+ALLOWED_ORIGIN = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "juan-ai-trader-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"

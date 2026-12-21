@@ -1,8 +1,14 @@
 {
-  "name": "juan-ai-trader-api",
-  "version": "0.2.0",
+  "name": "juan-ai-trader-cloudflare-api",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node src/server.js", "test": "node --test" },
-  "dependencies": { "cors": "^2.8.5", "express": "^4.21.2", "helmet": "^8.0.0" }
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create juan-ai-trader-db",
+    "db:migrate:local": "wrangler d1 migrations apply juan-ai-trader-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply juan-ai-trader-db --remote"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
 }
