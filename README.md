@@ -1,43 +1,47 @@
 # JUAN AI TRADER
 
-Android + backend + MT5 Expert Advisor source workspace.
+JUAN AI TRADER is an Android + Windows + MT5 market-intelligence development project.
 
-## Current delivery status
-This is the initial source workspace, not a compiled production APK and not a live trading service.
-The Android SDK/Gradle Android build tools and a configured MT5 Windows VPS are not available in this build environment, so an APK cannot honestly be claimed as built here.
+## Current build
+This update adds:
+- Python AI/market-analysis foundation.
+- OHLC validation and indicator functions.
+- Baseline signal evaluator.
+- News-provider interface and freshness checks.
+- RiskGuard.
+- Local paper-trading ledger.
+- Performance summary.
+- Demo-only MT5 read-only monitoring EA.
+- Expanded Android preview dashboard.
+- Node API starter endpoints.
+- Master blueprint tracking all 28 workstreams.
 
-## Architecture
-- `android-app/`: Android Kotlin + Jetpack Compose client.
-- `backend/`: Node.js API starter with health/status endpoints.
-- `mt5-engine/`: MQL5 Expert Advisor starter with strict demo-first safety.
-- `docs/`: build and deployment notes.
+## Quick start: Python foundation
+```bash
+cd ai-engine
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:PYTHONPATH="."
+pytest -q
+```
 
-## Build Android APK
-Open `android-app` in Android Studio, allow Gradle sync, then select:
-Build > Build Bundle(s) / APK(s) > Build APK(s).
+## Quick start: API
+```bash
+cd backend
+npm install
+npm start
+```
+Then visit `http://localhost:8080/health`.
 
-The debug APK will normally be at:
-`android-app/app/build/outputs/apk/debug/app-debug.apk`
+The API is a local development starter and currently has no authentication. Do not expose it publicly.
 
-For command-line builds on a machine with Android SDK and Gradle:
-`cd android-app && ./gradlew assembleDebug`
+## Android
+Open `android-app` in Android Studio and build the debug APK. The app currently shows a local preview dashboard; it is not yet connected to MT5 or the API.
+
+## MT5
+Compile `mt5-engine/Experts/JUAN_AI_TRADER.mq5` in MetaEditor and attach it to a DEMO account chart. It is a read-only monitor and contains no order-submission code.
 
 ## Important
-The Android client is a control/dashboard client. MT5 execution requires the MQL5 EA running in a Windows MT5 terminal and a secured backend/worker connection. Do not enable live execution until broker integration, authentication, order reconciliation, and risk-limit tests have passed.
-
-
-## Build APK with GitHub Actions
-
-The workflow at `.github/workflows/android-apk.yml` runs on pushes to `main`,
-pull requests to `main`, and manual dispatches. It builds the Android debug APK
-from `android-app` and uploads it as the artifact `JUAN-AI-TRADER-debug-apk`.
-
-To download it:
-1. Open the repository on GitHub.
-2. Select **Actions**.
-3. Open the latest **Build JUAN AI TRADER APK** run.
-4. Under **Artifacts**, download `JUAN-AI-TRADER-debug-apk`.
-
-This is a debug APK for development/testing, not a signed Play Store release.
-The current app/backend/MT5 files remain starter components; see
-`docs/IMPLEMENTATION-GAPS.md` before using it with any live account.
+No broker worker, real-time feed, news provider, production authentication, Windows app, or validated strategy is included yet. All trading functionality remains demo-only and simulated.

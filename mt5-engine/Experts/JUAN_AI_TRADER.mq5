@@ -1,31 +1,27 @@
 #property strict
-#property version   "0.1.0"
-#property description "JUAN AI TRADER - safety-first MT5 EA starter"
+#property version   "0.2.0"
+#property description "JUAN AI TRADER - demo-only market monitor; no order execution"
 
-input bool   AllowLiveTrading = false;
-input double RiskPercent = 0.5;
+input int    RefreshSeconds = 5;
 input double MaxDailyLossPercent = 2.0;
-input ulong  MagicNumber = 6121901;
+input double MaxDrawdownPercent = 5.0;
 
 int OnInit()
 {
-   if(RiskPercent <= 0.0 || RiskPercent > 2.0)
+   if(AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
    {
-      Print("Invalid RiskPercent. EA stopped.");
-      return INIT_PARAMETERS_INCORRECT;
-   }
-   if(MaxDailyLossPercent <= 0.0 || MaxDailyLossPercent > 5.0)
-   {
-      Print("Invalid MaxDailyLossPercent. EA stopped.");
-      return INIT_PARAMETERS_INCORRECT;
-   }
-   if(!AllowLiveTrading && AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL)
-   {
-      Print("JUAN AI TRADER: live trading disabled by configuration.");
+      Print("JUAN AI TRADER: DEMO ACCOUNT REQUIRED. EA will not initialize.");
       return INIT_FAILED;
    }
-   EventSetTimer(5);
-   Print("JUAN AI TRADER initialized in safe starter mode. No strategy orders are enabled.");
+   if(RefreshSeconds < 1 || RefreshSeconds > 60 ||
+      MaxDailyLossPercent <= 0 || MaxDailyLossPercent > 3 ||
+      MaxDrawdownPercent <= 0 || MaxDrawdownPercent > 8)
+   {
+      Print("Invalid safety configuration.");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   EventSetTimer(RefreshSeconds);
+   Print("JUAN AI TRADER demo monitor initialized. Order execution is not implemented.");
    return INIT_SUCCEEDED;
 }
 
@@ -33,13 +29,22 @@ void OnDeinit(const int reason) { EventKillTimer(); }
 
 void OnTimer()
 {
-   // Deliberately no order placement in this starter.
-   // Production implementation must add authenticated command intake,
-   // broker-side risk validation, idempotency, daily-loss tracking,
-   // order reconciliation and verified strategy signals before execution.
+   if(AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
+   {
+      Print("Safety stop: account mode changed. Monitoring stopped.");
+      EventKillTimer();
+      ExpertRemove();
+      return;
+   }
+   MqlTick tick;
+   if(SymbolInfoTick(_Symbol, tick))
+      PrintFormat("DEMO MONITOR %s bid=%.*f ask=%.*f spread_points=%d",
+                  _Symbol, _Digits, tick.bid, _Digits, tick.ask,
+                  (int)MathRound((tick.ask-tick.bid)/_Point));
 }
 
 void OnTick()
 {
-   // Market data hook for the validated strategy module.
+   // Reserved for validated read-only market analysis.
+   // This EA intentionally contains no trade/order submission calls.
 }

@@ -1,22 +1,30 @@
-# Implementation gaps before production
+# Implementation gaps and release blockers
 
-This source workspace is deliberately honest about what is and is not implemented.
+This repository is a development starter, not a production trading platform.
 
-Not implemented yet:
-- User registration, password reset, JWT/session lifecycle and account ownership checks.
-- Broker credential provisioning and secure secret storage.
-- Authenticated Android-to-backend API integration.
-- MT5 worker orchestration and terminal provisioning.
-- EA-to-backend authenticated command transport.
-- Actual market data ingestion and strategy implementation.
-- Broker order placement, position reconciliation and trade history.
-- Push notifications, monitoring, alerting and production deployment.
-- Android release signing and a compiled APK.
+## Not yet implemented
+- Secure user registration and authentication.
+- API authorization and device identity.
+- MT5 Python worker and authenticated transport.
+- Actual market data ingestion and storage.
+- Broker-specific symbol mapping.
+- News provider credentials and data ingestion.
+- Economic calendar provider.
+- Signal validation against real historical datasets.
+- Full paper-trading fill model and reconciliation.
+- PostgreSQL migrations and backups.
+- Android-to-backend integration.
+- Windows desktop client.
+- Push notifications.
+- Backtesting and walk-forward evaluation.
+- ML model training, calibration and registry.
+- VPS deployment and monitoring.
+- Signed release APK and Windows installer.
 
-Required before real-money use:
-1. Complete authentication and authorization.
-2. Implement signed, replay-protected commands.
-3. Implement and independently test trading risk controls.
-4. Implement broker-confirmed order execution and reconciliation.
-5. Backtest and forward-test strategies on demo accounts.
-6. Conduct security review and live-mode approval tests.
+## Safety
+- MT5 Expert Advisor is read-only and demo-account restricted.
+- Python paper trader is a local ledger, not broker execution.
+- API bot controls only change starter state; they do not launch an execution worker.
+- Android controls are explicitly labelled local preview controls.
+- Do not expose the development API to the public internet.
+- Do not add live order submission to this project.
